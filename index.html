@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="Cc7xmDz6wdbfAkz54MfRLt">
+<head data-page-node-id="m7h6YogxSMQXzX2fkVTdnW">
+<meta charset="UTF-8" data-page-node-id="KIHoStSGBAhwLBClxLmMHE" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" data-page-node-id="1bcT1GiGuHtEt53JhIraNz" />
+<title>给海豹的生日魔法 · Happy Birthday</title>
+<style>
+  :root{
+    --sky-deep:#150f28;
+    --cream:#fff3d8;
+    --gold:#e9c27c;
+    --purple:#a98ad6;
+    --mint:#a9e4c5;
+    --rose:#f3accb;
+    --pumpkin:#efa063;
+    --story-title:"Wawati SC","Yuanti SC","HanziPen SC","Kaiti SC","STKaiti",cursive;
+    --story-body:"HanziPen SC","Yuanti SC","Wawati SC","Kaiti SC","STKaiti",cursive;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;width:100%;overflow:hidden}
+  body{
+    font-family:var(--story-body);
+    color:var(--cream);
+    background:
+      radial-gradient(ellipse 75% 45% at 50% 22%, rgba(120,86,180,.30), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 50% 100%, rgba(72,44,120,.35), transparent 70%),
+      linear-gradient(180deg,#140e26 0%,#20163c 45%,#2a1d4c 78%,#1b1333 100%);
+    position:relative;user-select:none;
+  }
+  body::before{content:"";position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.28;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E")}
+  canvas#sky{position:fixed;inset:0;z-index:2;display:block}
+  .vignette{position:fixed;inset:0;z-index:3;pointer-events:none;
+    background:radial-gradient(ellipse at 50% 42%,transparent 48%,rgba(8,4,20,.55) 100%)}
+
+  .doodle{position:fixed;z-index:4;pointer-events:none;opacity:.5;animation:drift linear infinite}
+  @keyframes drift{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-14px) rotate(8deg)}100%{transform:translateY(0) rotate(0)}}
+
+  /* ============ COVER ============ */
+  #cover{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:22px 16px;
+    perspective:1200px;transition:opacity .7s ease,transform .8s cubic-bezier(.22,1,.36,1)}
+  #cover.gone{opacity:0;transform:translateY(-40px) rotateX(22deg) scale(.9);pointer-events:none}
+  .cover-card{
+    position:relative;width:min(90vw,390px);max-height:calc(100vh - 40px);
+    display:flex;flex-direction:column;align-items:center;text-align:center;
+    background:linear-gradient(165deg,#2b1f4d,#1d1438);
+    border:1.5px solid rgba(233,194,124,.6);border-radius:20px;
+    padding:22px 18px 20px;cursor:pointer;
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 40px rgba(169,138,214,.22),inset 0 0 0 6px rgba(233,194,124,.09);
+  }
+  .cover-card::before{content:"";position:absolute;inset:8px;border:1px dashed rgba(233,194,124,.35);border-radius:14px;pointer-events:none}
+  .cover-corner{position:absolute;width:20px;height:20px;color:var(--gold);opacity:.85;pointer-events:none}
+  .cover-corner.tl{top:14px;left:14px}.cover-corner.tr{top:14px;right:14px;transform:scaleX(-1)}
+  .cover-corner.bl{bottom:14px;left:14px;transform:scaleY(-1)}.cover-corner.br{bottom:14px;right:14px;transform:scale(-1)}
+  .cover-badge{font-family:Georgia,serif;font-size:10px;letter-spacing:.24em;color:var(--gold);margin-bottom:10px}
+  .cover-art{width:min(74%,250px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+    border:2px solid rgba(233,194,124,.55);
+    box-shadow:0 0 32px rgba(233,194,124,.3),0 8px 24px rgba(0,0,0,.4);
+    position:relative}
+  .cover-art img{width:100%;height:100%;object-fit:cover;display:block}
+  .cover-art::after{content:"";position:absolute;inset:0;border-radius:50%;
+    box-shadow:inset 0 0 22px rgba(21,15,40,.55);pointer-events:none}
+  .seal-sticker{position:absolute;right:-14px;bottom:-12px;width:74px;height:74px;z-index:2;
+    filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));animation:sealWiggle 3.6s ease-in-out infinite}
+  @keyframes sealWiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(5deg) translateY(-3px)}}
+  .cover-title{font-family:var(--story-title);font-weight:400;font-size:clamp(34px,9.5vw,48px);
+    letter-spacing:.08em;line-height:1.25;margin-top:14px;color:var(--cream);
+    text-shadow:0 0 18px rgba(233,194,124,.5),0 3px 0 rgba(139,107,177,.5),0 5px 14px rgba(0,0,0,.5)}
+  .cover-title .star{color:var(--gold);font-size:.6em;vertical-align:.2em}
+  .cover-sub{font-family:var(--story-body);font-size:14px;letter-spacing:.12em;color:rgba(255,243,216,.8);margin-top:6px}
+  .cover-open{
+    margin-top:18px;font-family:var(--story-body);font-size:15px;letter-spacing:.14em;color:#2a1b47;
+    background:linear-gradient(180deg,#f6dca6,#e5b869);border:1px solid #fff0c8;border-radius:999px;
+    padding:10px 26px;box-shadow:0 6px 20px rgba(233,194,124,.4);
+    animation:pulseBtn 2.4s ease-in-out infinite}
+  @keyframes pulseBtn{0%,100%{transform:scale(1);box-shadow:0 6px 20px rgba(233,194,124,.4)}50%{transform:scale(1.04);box-shadow:0 8px 26px rgba(233,194,124,.65)}}
+  .cover-foot{font-size:11px;letter-spacing:.1em;color:rgba(255,243,216,.5);margin-top:10px}
+
+  /* ============ INSIDE ============ */
+  #inside{position:fixed;inset:0;z-index:6;opacity:0;pointer-events:none;transition:opacity .8s ease .25s}
+  #inside.show{opacity:1;pointer-events:auto}
+  .hero{position:fixed;top:0;left:0;right:0;z-index:6;text-align:center;padding:24px 16px 0;pointer-events:none}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-family:Georgia,serif;font-size:10px;letter-spacing:.26em;color:var(--gold);
+    border:1px solid rgba(233,194,124,.4);border-radius:999px;padding:5px 14px;background:rgba(28,18,52,.5)}
+  .badge .st{color:var(--pumpkin)}
+  .title{font-family:var(--story-title);font-weight:400;
+    font-size:clamp(44px,12vw,64px);letter-spacing:.1em;line-height:1.2;margin-top:10px;
+    color:var(--cream);text-shadow:0 0 18px rgba(233,194,124,.55),0 3px 0 rgba(139,107,177,.55),0 6px 20px rgba(0,0,0,.5)}
+  .title .star{color:var(--gold);font-size:.58em;vertical-align:.22em;text-shadow:0 0 12px rgba(233,194,124,.8)}
+  .subtitle{margin-top:6px;font-family:var(--story-body);font-size:14px;letter-spacing:.12em;color:rgba(255,243,216,.78)}
+
+  #wishes{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
+  .wish{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
+    font-family:var(--story-body);font-size:clamp(15px,4vw,19px);letter-spacing:.05em;
+    color:var(--cream);text-shadow:0 0 10px rgba(169,228,197,.9),0 0 24px rgba(169,138,214,.8),0 2px 6px rgba(0,0,0,.8);
+    animation:wishFloat 3.4s ease-out forwards}
+  @keyframes wishFloat{
+    0%{opacity:0;transform:translate(-50%,-30%) scale(.85)}
+    18%{opacity:1;transform:translate(-50%,-55%) scale(1)}
+    76%{opacity:1;transform:translate(-50%,-118%) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-155%) scale(.97)}}
+
+  .cats{position:fixed;left:0;right:0;bottom:104px;z-index:7;display:flex;justify-content:center;align-items:flex-end;gap:clamp(16px,5.5vw,38px);pointer-events:none}
+  .cat{position:relative;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  .cat:nth-child(1){transform:translateY(6px) rotate(-3deg)}
+  .cat:nth-child(2){transform:translateY(-6px)}
+  .cat:nth-child(3){transform:translateY(8px) rotate(3deg)}
+  .cat:nth-child(1):hover{transform:translateY(-4px) rotate(-2deg) scale(1.05)}
+  .cat:nth-child(2):hover{transform:translateY(-14px) scale(1.05)}
+  .cat:nth-child(3):hover{transform:translateY(-2px) rotate(2deg) scale(1.05)}
+  .cat.pop{animation:catPop .55s cubic-bezier(.22,1,.36,1)}
+  @keyframes catPop{0%{transform:translateY(0) scale(1)}40%{transform:translateY(-20px) scale(1.12)}100%{transform:translateY(0) scale(1)}}
+  .hat{width:clamp(42px,12vw,58px);height:auto;margin-bottom:-16px;position:relative;z-index:3;transform:rotate(-8deg);filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));transition:transform .25s}
+  .cat:nth-child(2) .hat{transform:rotate(6deg)}
+  .cat:nth-child(3) .hat{transform:rotate(-4deg)}
+  .cat:hover .hat{transform:rotate(0) translateY(-3px)}
+  .cat-ring{
+    width:clamp(84px,23vw,112px);height:clamp(84px,23vw,112px);border-radius:50%;padding:3px;
+    background:conic-gradient(from 40deg,#f2d79b,#a98ad6,#a9e4c5,#f3accb,#f2d79b);
+    box-shadow:0 0 22px rgba(169,138,214,.5),0 8px 22px rgba(0,0,0,.5),inset 0 0 0 1px rgba(255,255,255,.5);
+    position:relative}
+  .cat-ring::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:1px dashed rgba(233,194,124,.5);animation:spin 20s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .cat-ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;background:#2b1f47}
+  .cat-orange img{object-position:50% 33%}
+  .cat-tabby img{object-position:50% 28%}
+  .cat-white img{object-position:50% 34%}
+  .cat-name{margin-top:9px;font-family:var(--story-title);font-size:14px;letter-spacing:.1em;
+    color:var(--cream);text-shadow:0 1px 6px rgba(0,0,0,.8)}
+  .cat-name::before{content:"✦ ";color:var(--gold);font-size:.8em}
+  .bubble{
+    position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(8px) scale(.9);
+    background:linear-gradient(180deg,#fffaf0,#f5e6cc);color:#5b3a7a;
+    font-family:var(--story-body);font-size:14px;letter-spacing:.04em;white-space:nowrap;
+    padding:8px 14px;border-radius:14px;border:1px solid rgba(169,138,214,.5);
+    box-shadow:0 6px 20px rgba(0,0,0,.45);
+    opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1)}
+  .bubble::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(45deg);
+    width:12px;height:12px;background:#f5e6cc;border-radius:2px}
+  .bubble.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
+
+  .bottom{position:fixed;left:0;right:0;bottom:0;z-index:7;padding:0 18px calc(16px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;gap:9px}
+  .signature{font-family:var(--story-body);font-size:13px;letter-spacing:.14em;color:rgba(255,243,216,.65)}
+  .signature .st{color:var(--gold)}
+  .bar{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+  .btn{
+    font-family:var(--story-body);font-size:14px;letter-spacing:.08em;color:var(--cream);
+    background:rgba(169,138,214,.16);border:1px solid rgba(233,194,124,.5);border-radius:999px;
+    padding:8px 17px;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,transform .15s,border-color .2s}
+  .btn:hover{background:rgba(169,138,214,.3);border-color:var(--gold)}
+  .btn:active{transform:scale(.95)}
+  .btn.primary{background:linear-gradient(180deg,#9168c9,#6b46a3);border-color:rgba(233,194,124,.7);
+    box-shadow:0 4px 16px rgba(139,107,177,.45)}
+  .btn.primary:hover{background:linear-gradient(180deg,#a279da,#7a52b5)}
+  .counter{font-family:var(--story-body);font-size:12px;letter-spacing:.08em;color:rgba(255,243,216,.6)}
+
+  @media (max-height:700px){
+    .cover-card{padding:16px 16px 14px}
+    .cover-art{width:min(60%,190px)}
+    .cover-title{margin-top:8px}
+    .cover-open{margin-top:12px}
+    .hero{padding-top:16px}
+    .cats{bottom:94px}
+    .cat-ring{width:clamp(72px,19vw,94px);height:clamp(72px,19vw,94px)}
+    .hat{width:clamp(36px,10vw,48px);margin-bottom:-13px}
+  }
+</style>
+</head>
+<body data-page-node-id="SdlSDIT2GBU1DIdtjYYzq1">
+<canvas id="sky" data-page-node-id="498leBO8qBFpQMBDUqNx89"></canvas>
+<div class="vignette" data-page-node-id="wv5y9G3cU2AsbRnT9JrF3x"></div>
+
+<svg class="doodle" style="top:16%;left:6%;width:26px;animation-duration:7s" viewBox="0 0 32 32" data-page-node-id="A0KXYaQgHHamS2KMt1gkq5"><path d="M16 2l2.6 9.4L28 14l-9.4 2.6L16 26l-2.6-9.4L4 14l9.4-2.6z" fill="#e9c27c" data-page-node-id="BmGIJzGUxMIjWuRh4aV4ZJ"/></svg>
+<svg class="doodle" style="top:34%;right:7%;width:20px;animation-duration:9s" viewBox="0 0 32 32" data-page-node-id="cXwuaf5HZkXGpwoKLGtVju"><path d="M16 2l2.6 9.4L28 14l-9.4 2.6L16 26l-2.6-9.4L4 14l9.4-2.6z" fill="#a9e4c5" data-page-node-id="FkgmjZYgC7GBZYON4dzNfs"/></svg>
+<svg class="doodle" style="top:60%;left:4%;width:22px;animation-duration:8s" viewBox="0 0 32 32" data-page-node-id="5OYAACtoUhB9Ol4BpQcucD"><path d="M22 3a13 13 0 1 0 7 22 10 10 0 1 1-7-22z" fill="#e9c27c" data-page-node-id="LeBqFkfk5ftpic0iJI9Hc0"/></svg>
+
+<!-- ============ COVER ============ -->
+<section id="cover" data-page-node-id="vr1ikNYrRmVD9vxoa85rGG">
+  <div class="cover-card" id="coverCard" role="button" tabindex="0" aria-label="拆开生日贺卡" data-page-node-id="zKICa1aRzIYhGeN5yDuhRy">
+    <svg class="cover-corner tl" viewBox="0 0 24 24" data-page-node-id="1jbfP8yhQSzqs7EEYwJED8"><path d="M2 2h14M2 2v14" stroke="currentColor" stroke-width="2" fill="none" data-page-node-id="jDdslhUPygzpv4I0hdUFrb"/><circle cx="19" cy="19" r="2" fill="currentColor" data-page-node-id="wl5mya1kCLRN10JF42QgML"/></svg>
+    <svg class="cover-corner tr" viewBox="0 0 24 24" data-page-node-id="HZJ0hMCZXZIXtaCy5TIcD8"><path d="M2 2h14M2 2v14" stroke="currentColor" stroke-width="2" fill="none" data-page-node-id="p5mtKD9B64BWYyll8TtWVT"/><circle cx="19" cy="19" r="2" fill="currentColor" data-page-node-id="7We7Qu43q8xdyrZEWRjbMn"/></svg>
+    <svg class="cover-corner bl" viewBox="0 0 24 24" data-page-node-id="W2yVM1k8NZRf82POhX896V"><path d="M2 2h14M2 2v14" stroke="currentColor" stroke-width="2" fill="none" data-page-node-id="wNV0KYl5agkmt0uYbiG9Ls"/><circle cx="19" cy="19" r="2" fill="currentColor" data-page-node-id="kaW2hcOgkbRg3ZRNInrIFO"/></svg>
+    <svg class="cover-corner br" viewBox="0 0 24 24" data-page-node-id="9T4IkWB4mKykTihozOuSVW"><path d="M2 2h14M2 2v14" stroke="currentColor" stroke-width="2" fill="none" data-page-node-id="2wcQ1xLFTQsAQNx5C1H7I3"/><circle cx="19" cy="19" r="2" fill="currentColor" data-page-node-id="OS3TWz7uyb2haFNX7YD8l0"/></svg>
+
+    <div class="cover-badge" data-page-node-id="HqVCz92ItAoNwVo6dkm3XJ">✦ &nbsp; HAPPY BIRTHDAY · FOR 海豹 &nbsp; ✦</div>
+    <div class="cover-art" data-page-node-id="ZpduCaf8Eafn7HyWSoTpD3">
+      <img src="assets/witch-art.jpg" alt="骑着扫帚的小女巫" data-page-node-id="qCmvjpKXEr1LB1EU3qnRx5" />
+      <svg class="seal-sticker" viewBox="0 0 80 80" aria-label="戴生日帽的小海豹" data-page-node-id="F72hj0ZlX2iZRJTilP3g4B">
+        <!-- party hat -->
+        <path d="M40 4 L52 24 L28 24 Z" fill="#f3accb" data-page-node-id="uvkpwjFA9IbJzPGX5vpJAz"/>
+        <path d="M40 4 L46 24 L40 24 Z" fill="#e9c27c" opacity=".7" data-page-node-id="8MyZt57HxpTfrCeqEYw9mH"/>
+        <circle cx="40" cy="4" r="3.5" fill="#a9e4c5" data-page-node-id="aehIv8Y1MJZDbeYzGBC5Dq"/>
+        <!-- body -->
+        <ellipse cx="40" cy="52" rx="28" ry="22" fill="#9aa7c4" data-page-node-id="EAd9bGCysxbUyHZn7WJkpK"/>
+        <ellipse cx="40" cy="56" rx="22" ry="16" fill="#b8c4dd" data-page-node-id="mHqutbP9YBZmt1embGuXpl"/>
+        <!-- flippers -->
+        <ellipse cx="15" cy="58" rx="9" ry="5" transform="rotate(-25 15 58)" fill="#8b99b8" data-page-node-id="CD2aTKzApiYYbCx301occg"/>
+        <ellipse cx="65" cy="58" rx="9" ry="5" transform="rotate(25 65 58)" fill="#8b99b8" data-page-node-id="yXNgG0mi9zFBBAwRL9Ejqh"/>
+        <!-- head -->
+        <circle cx="40" cy="40" r="19" fill="#aab7d2" data-page-node-id="C7Krm5815OHafgfW1TIkmn"/>
+        <!-- eyes -->
+        <circle cx="33" cy="38" r="3.6" fill="#241a3a" data-page-node-id="5kBYNNWGdUryb5tnza8kzI"/>
+        <circle cx="47" cy="38" r="3.6" fill="#241a3a" data-page-node-id="wn3vz8oFzATkQCdaJu3vME"/>
+        <circle cx="34.2" cy="36.8" r="1.2" fill="#fff" data-page-node-id="UPuDSmOwA428Uxiss3gYaf"/>
+        <circle cx="48.2" cy="36.8" r="1.2" fill="#fff" data-page-node-id="0hzqualCK1pyj3DCyQbT2c"/>
+        <!-- snout -->
+        <ellipse cx="40" cy="45" rx="6" ry="4.3" fill="#dbe3f2" data-page-node-id="wdTPRkTI6RuxPs3vNeJYHv"/>
+        <ellipse cx="40" cy="43" rx="2.6" ry="1.9" fill="#3a2c52" data-page-node-id="UTM0D02lydU7guZKZknTwk"/>
+        <path d="M40 45v2.5 M40 47.5q-3 2.5-5.5 0 M40 47.5q3 2.5 5.5 0" stroke="#3a2c52" stroke-width="1.2" fill="none" stroke-linecap="round" data-page-node-id="eIDehlU07x5R2BrL5FhjJg"/>
+        <!-- whiskers -->
+        <path d="M32 45l-9-2 M32 47l-9 2 M48 45l9-2 M48 47l9 2" stroke="#6c7a9c" stroke-width="1" stroke-linecap="round" data-page-node-id="tYiLRPd6buKdZzmF1HpVOQ"/>
+        <!-- blush -->
+        <ellipse cx="27" cy="43" rx="3" ry="1.8" fill="#f3accb" opacity=".7" data-page-node-id="2sVqwXCLqA09cacWSlOU3Y"/>
+        <ellipse cx="53" cy="43" rx="3" ry="1.8" fill="#f3accb" opacity=".7" data-page-node-id="DBkdeTDLBqIc6LHGrN1TuQ"/>
+      </svg>
+    </div>
+    <h1 class="cover-title" data-page-node-id="DWsMbvbZ4JKsueXZoNqwIc"><span class="star" data-page-node-id="Nh8AogfByFmFRoUdijikEv">✦</span> 生日快乐 <span class="star" data-page-node-id="fCkknNApdPXLVITeYRS427">✦</span></h1>
+    <p class="cover-sub" data-page-node-id="zRCAHDT6yOZHuRrEFR2krN">一封来自小女巫的生日魔法贺卡</p>
+    <div class="cover-open" data-page-node-id="HBcja2UTHNgKN9ctOBrkyP">✦ &nbsp; 轻点拆开贺卡 &nbsp; ✦</div>
+    <div class="cover-foot" data-page-node-id="Ru7yl5riEFdOoCKU7Tbl8Y">To 海豹 · From 小熊</div>
+  </div>
+</section>
+
+<!-- ============ INSIDE ============ -->
+<section id="inside" data-page-node-id="hHaopH5IjcW2QDiF6c0Vtp">
+  <div class="hero" data-page-node-id="0b6ZhAJyvRQWhBpFQ6sWaW">
+    <div class="badge" data-page-node-id="lr4r7XVVzT9jPcwYwUbMcC"><span class="st" data-page-node-id="Bj0AXEvaCGAvaDjDDEzXqD">✦</span> HAPPY BIRTHDAY · 海豹 <span class="st" data-page-node-id="ee8s37LeGtad7JbaREvLDV">✦</span></div>
+    <h1 class="title" data-page-node-id="1QxbpVqxi2S3kobAIfYtr1"><span class="star" data-page-node-id="EvZOLHqzl1a4lgnPXLY71T">✦</span> 生日快乐 <span class="star" data-page-node-id="HnPWtkwCGexnwvrRmizTzl">✦</span></h1>
+    <p class="subtitle" data-page-node-id="NzHaUzdXmmixJoNEDseSTp">猫咪们已经备好烟花，点哪里就放哪里的生日魔法～</p>
+  </div>
+
+  <div id="wishes" data-page-node-id="9AfdsEHBxEcLPFoyBJ5WJO"></div>
+
+  <svg width="0" height="0" style="position:absolute" data-page-node-id="bJb5731FOJVtN0AkeyGapk"><defs data-page-node-id="t8NuWjqyZrLzQ931etZmoq">
+    <g id="witchHat" data-page-node-id="m9lu9kJpaWKL5LO5EuWume">
+      <ellipse cx="32" cy="58" rx="30" ry="8" fill="#5b3c8c" data-page-node-id="wtfgD5R1TVdqq6kdt7JVZ9"/>
+      <ellipse cx="32" cy="56" rx="30" ry="8" fill="#7c56b5" data-page-node-id="QxAD8WIUEaigNdv49mgZfi"/>
+      <path d="M14 56 C16 36 22 18 34 4 C36 16 40 26 44 34 C48 43 50 50 50 56 Z" fill="#7c56b5" data-page-node-id="MqUhjpY0XYPRBBFcVDM46s"/>
+      <path d="M14 56 C16 36 22 18 34 4 C34 18 33 34 30 56 Z" fill="#906ac9" data-page-node-id="0njkXTugbCrFifpLtUxs1G"/>
+      <path d="M20 48 Q32 44 46 48 L48 56 Q32 60 16 56 Z" fill="#4f3280" data-page-node-id="aD1t6m6BecYVJcNB22N8np"/>
+      <rect x="20" y="47" width="28" height="5" rx="2" fill="#e9c27c" data-page-node-id="wmH1tzDfF0lI0oGZaTH6sB"/>
+      <circle cx="34" cy="49.5" r="3" fill="#a9e4c5" data-page-node-id="KrsSMwIPvP7nFRbohBp0DG"/>
+      <path d="M30 20l1.6 4.4L36 26l-4.4 1.6L30 32l-1.6-4.4L24 26l4.4-1.6z" fill="#f2d79b" data-page-node-id="8mHPMnAhlYSkr21xHcwi9r"/>
+      <circle cx="40" cy="36" r="1.8" fill="#f3accb" data-page-node-id="O31DJxTZ6qRyJoMvhShzQ0"/>
+    </g>
+  </defs></svg>
+
+  <div class="cats" id="cats" data-page-node-id="EX3CheimYPti7XTb53rOhc">
+    <div class="cat cat-orange" data-cat="0" data-page-node-id="0U2SsBcJjc8OYT25o0xKWH">
+      <div class="bubble" data-page-node-id="tgLMKURNqx3owSnacRElI8"></div>
+      <svg class="hat" viewBox="0 0 64 64" data-page-node-id="W6GwwW2wOf5yX2DjC1anrb"><use href="#witchHat" data-page-node-id="e7mFP1HFONjtVNw2RZ7M8R"/></svg>
+      <div class="cat-ring" data-page-node-id="yYhpM0tRJJSXVXpVU70psA"><img src="assets/cat-orange.jpg" alt="大猫咪" data-page-node-id="xoWvAFUyrFQSsqr8p0mlgz" /></div>
+      <div class="cat-name" data-page-node-id="Yon9jNEHFUeZNyKyVszp6f">大猫咪</div>
+    </div>
+    <div class="cat cat-tabby" data-cat="1" data-page-node-id="AuvHfMvZmmbsT9UjFnuNPM">
+      <div class="bubble" data-page-node-id="KuOyHeyRJm7HSepuOCGF8Q"></div>
+      <svg class="hat" viewBox="0 0 64 64" data-page-node-id="JeFvoAwnIzTMxyyofADDej"><use href="#witchHat" data-page-node-id="jOEawCcAq2HtDa7lqjgsyL"/></svg>
+      <div class="cat-ring" data-page-node-id="WrbkLhtFoY4Xd3ckN9BFA9"><img src="assets/cat-tabby.jpg" alt="白猫咪" data-page-node-id="ZD6uoQnZ7Ir8eh84BBFsJp" /></div>
+      <div class="cat-name" data-page-node-id="kFSCZirLSa5Za4Y1uGPqiX">白猫咪</div>
+    </div>
+    <div class="cat cat-white" data-cat="2" data-page-node-id="YJBxtdAHQEj9q2THEi23MQ">
+      <div class="bubble" data-page-node-id="6fypts4Ay9ihnVbfejkTtB"></div>
+      <svg class="hat" viewBox="0 0 64 64" data-page-node-id="Kdn2LYdwTqFk84zTAozxjC"><use href="#witchHat" data-page-node-id="BLykNYYOslAz8tkBthNUR3"/></svg>
+      <div class="cat-ring" data-page-node-id="BCJSSRN7Pw9noPoPB3DT1p"><img src="assets/cat-white.jpg" alt="大白猪" data-page-node-id="HFOHvGQioiAGp0axvMQPCe" /></div>
+      <div class="cat-name" data-page-node-id="sSsV5sJlS7l9Opk6qRBXqx">大白猪</div>
+    </div>
+  </div>
+
+  <div class="bottom" data-page-node-id="SBAQu5uMUxzGAY66ouBQ4q">
+    <div class="signature" data-page-node-id="RmGzJiBMHgaQthWY7sILZc"><span class="st" data-page-node-id="w9WUccqoRvm4Rrwgf0uRPB">✦</span> 致海豹 · 小熊和猫咪们 <span class="st" data-page-node-id="BDrVdTYeUuvVG3X9gjAntz">✦</span></div>
+    <div class="bar" data-page-node-id="ZQIswgapCIhhn0WqvLUCD4">
+      <button class="btn primary" id="burstBtn" data-page-node-id="J7xFfV4sLQ64Fm2XaIJAPk">施放一轮魔法 ✦</button>
+      <span class="counter" id="counter" data-page-node-id="5NGPwpnV0NsRV7WI594rQy">已施放 0 个魔法</span>
+      <button class="btn" id="soundBtn" data-page-node-id="L8xhP77OpKZ2uMZcjyy3C3">音效 · 开</button>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  const canvas = document.getElementById('sky');
+  const ctx = canvas.getContext('2d');
+  const wishesBox = document.getElementById('wishes');
+  const counterEl = document.getElementById('counter');
+  const cover = document.getElementById('cover');
+  const coverCard = document.getElementById('coverCard');
+  const inside = document.getElementById('inside');
+  const burstBtn = document.getElementById('burstBtn');
+  const soundBtn = document.getElementById('soundBtn');
+
+  let W, H, horizon, opened = false;
+  function resize(){
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight;
+    canvas.width = W * dpr; canvas.height = H * dpr;
+    canvas.style.width = W + 'px'; canvas.style.height = H + 'px';
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    horizon = H * 0.88;
+    makeStars();
+  }
+  addEventListener('resize', resize);
+
+  let stars = [];
+  function makeStars(){
+    stars = [];
+    const n = Math.min(160, Math.floor(W*H/8500));
+    for(let i=0;i<n;i++){
+      stars.push({x:Math.random()*W, y:Math.random()*horizon*0.98,
+        r:Math.random()*1.4+0.3, phase:Math.random()*6.28, sp:0.6+Math.random()*1.8});
+    }
+  }
+
+  const WISHES = [
+    '✦ 生日快乐海豹！愿你被温柔偏爱',
+    '许个愿吧，烛光会替你实现～',
+    '吹灭蜡烛，一整年的好运都归你！',
+    '又长大一岁，愿你永远可可爱爱',
+    '✦ 今天海豹最大，蛋糕管够！',
+    '这束星光，专治所有不开心',
+    '拆开礼物，惊喜和快乐一起到来～',
+    '愿你的每一天都甜甜的，像奶油一样',
+    '猫咪们齐声祝你：生日快乐呀！',
+    '小熊悄悄许愿：你要一直一直开心',
+    '✦ 愿你平安、自在、被好好爱着',
+    '把烦恼吹灭，只留下快乐和蛋糕～',
+    '新的一岁，好事会一件接一件来找你',
+    '给海豹的专属生日祝福，已送达 ✦'
+  ];
+  let bag = [], count = 0;
+  function nextWish(){
+    if(!bag.length){ bag = WISHES.slice(); for(let i=bag.length-1;i>0;i--){const j=(Math.random()*(i+1))|0;[bag[i],bag[j]]=[bag[j],bag[i]];} }
+    return bag.pop();
+  }
+
+  function showWish(x, y, text, owner){
+    const el = document.createElement('div');
+    el.className = 'wish';
+    el.textContent = text;
+    if(owner) el.dataset.owner = owner;
+    const left = Math.max(105, Math.min(W-105, x));
+    const top = Math.max(H*0.40, Math.min(horizon-165, y));
+    el.style.left = left + 'px';
+    el.style.top = top + 'px';
+    wishesBox.appendChild(el);
+    setTimeout(()=>el.remove(), 3500);
+  }
+
+  let soundOn = true, ac = null;
+  function getAC(){ if(!ac){ const A = window.AudioContext||window.webkitAudioContext; if(A) ac=new A(); } return ac; }
+  function boom(){
+    if(!soundOn) return;
+    const a = getAC(); if(!a) return;
+    if(a.state==='suspended') a.resume();
+    const dur = 0.55, sr = a.sampleRate, buf = a.createBuffer(1, sr*dur, sr), d = buf.getChannelData(0);
+    for(let i=0;i<d.length;i++) d[i] = (Math.random()*2-1) * Math.pow(1-i/d.length, 2.2);
+    const src = a.createBufferSource(); src.buffer = buf;
+    const f = a.createBiquadFilter(); f.type='lowpass';
+    f.frequency.setValueAtTime(1000, a.currentTime);
+    f.frequency.exponentialRampToValueAtTime(120, a.currentTime+dur);
+    const g = a.createGain();
+    g.gain.setValueAtTime(0.15, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, a.currentTime+dur);
+    src.connect(f); f.connect(g); g.connect(a.destination); src.start();
+    const notes = [880, 1174.66, 1567.98];
+    notes.forEach((n,i)=>{
+      const t = a.currentTime + 0.05 + i*0.06;
+      const o = a.createOscillator(), og = a.createGain();
+      o.type='sine'; o.frequency.value = n;
+      og.gain.setValueAtTime(0.0001,t);
+      og.gain.exponentialRampToValueAtTime(0.022,t+0.01);
+      og.gain.exponentialRampToValueAtTime(0.0001,t+0.45);
+      o.connect(og); og.connect(a.destination); o.start(t); o.stop(t+0.5);
+    });
+  }
+
+  const rockets = [], particles = [], flashes = [];
+  const PALETTES = [
+    [45, 95, 72], [160, 70, 76], [275, 72, 78], [330, 80, 78],
+    [28, 95, 70], [50, 40, 94], [200, 70, 78], [300, 65, 78]
+  ];
+  function randPal(){ return PALETTES[(Math.random()*PALETTES.length)|0]; }
+
+  function launch(tx, ty, pal, wish, owner){
+    if(!opened) return;
+    const sx = tx + (Math.random()-0.5)*40;
+    const sy = H + 8;
+    const targetY = Math.max(H*0.36, Math.min(horizon-120, ty));
+    const dist = sy - targetY;
+    rockets.push({
+      x:sx, y:sy, tx:tx, ty:targetY,
+      vx:(tx-sx)/(dist/8.5), vy:-8.5,
+      trail:[], pal:pal||randPal(), wish:wish||nextWish(), owner:owner||null
+    });
+  }
+
+  function starShape(x,y,r,rot,color,alpha){
+    ctx.save(); ctx.globalAlpha=alpha; ctx.translate(x,y); ctx.rotate(rot);
+    ctx.fillStyle=color; ctx.beginPath();
+    for(let i=0;i<8;i++){
+      const a=i*Math.PI/4, rr=i%2===0?r:r*0.34;
+      const px=Math.cos(a)*rr, py=Math.sin(a)*rr;
+      i===0?ctx.moveTo(px,py):ctx.lineTo(px,py);
+    }
+    ctx.closePath(); ctx.fill(); ctx.restore();
+  }
+
+  function explode(x, y, pal, wish, owner){
+    const [h,s,l] = pal;
+    const type = ['stardust','ring','willow','heart','bloom'][(Math.random()*5)|0];
+    const n = type==='willow'?78 : type==='ring'?82 : type==='heart'?72 : 96;
+    for(let i=0;i<n;i++){
+      let a, sp;
+      if(type==='ring'){ a=(i/n)*6.283; sp=5.2+Math.random()*0.7; }
+      else if(type==='heart'){
+        const t=(i/n)*6.283;
+        const hx=16*Math.pow(Math.sin(t),3), hy=-(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+        a=Math.atan2(hy,hx); sp=(Math.hypot(hx,hy)/16)*(4.6+Math.random()*0.8);
+      } else if(type==='willow'){ a=Math.random()*6.283; sp=2.4+Math.random()*3.8; }
+      else { a=(i/n)*6.283 + (Math.random()-.5)*0.14; sp=2.1+Math.random()*4.6; }
+      particles.push({
+        x, y, vx:Math.cos(a)*sp, vy:Math.sin(a)*sp,
+        g: type==='willow'?0.085:0.052,
+        drag: type==='willow'?0.968:0.958,
+        life:1, decay: type==='willow'?0.0075:0.0115,
+        size: 1.5+Math.random()*2,
+        color:'hsl('+(h+(Math.random()*16-8))+','+s+'%,'+(l+(Math.random()*16-8))+'%)',
+        tail: type==='willow'||type==='bloom',
+        star: Math.random()<0.22,
+        rot: Math.random()*6.28, vr:(Math.random()-.5)*0.12, owner:owner||null
+      });
+    }
+    for(let i=0;i<22;i++){
+      const a=Math.random()*6.283, sp=Math.random()*2.2;
+      particles.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp,g:0.028,drag:0.94,
+        life:1,decay:0.018,size:1.4+Math.random()*1.6,color:'#fff6dc',tail:false,star:true,
+        rot:Math.random()*6.28,vr:(Math.random()-.5)*0.16, owner:owner||null});
+    }
+    flashes.push({x,y,r:0,life:1});
+    boom();
+    showWish(x, y-24, wish, owner);
+    count++;
+    counterEl.textContent = '已施放 ' + count + ' 个魔法';
+  }
+
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    const t = performance.now()/1000;
+    for(const st of stars){
+      const a = 0.22 + 0.58*(0.5+0.5*Math.sin(t*st.sp+st.phase));
+      ctx.globalAlpha = a; ctx.fillStyle = '#fff3d8';
+      ctx.beginPath(); ctx.arc(st.x,st.y,st.r,0,6.283); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+
+    for(let i=rockets.length-1;i>=0;i--){
+      const r = rockets[i];
+      r.trail.push({x:r.x,y:r.y});
+      if(r.trail.length>10) r.trail.shift();
+      r.x += r.vx; r.y += r.vy;
+      for(let j=0;j<r.trail.length;j++){
+        const p=r.trail[j], k=(j+1)/r.trail.length;
+        ctx.globalAlpha = k*0.7; ctx.fillStyle = 'hsl('+r.pal[0]+',90%,80%)';
+        ctx.beginPath(); ctx.arc(p.x,p.y,1.2*k+0.4,0,6.283); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      starShape(r.x, r.y, 4.5, t*3, '#fff6dc', 1);
+      if(r.y <= r.ty){ explode(r.tx,r.ty,r.pal,r.wish,r.owner); rockets.splice(i,1); }
+    }
+
+    for(let i=flashes.length-1;i>=0;i--){
+      const f=flashes[i]; f.r+=5; f.life-=0.065;
+      if(f.life<=0){flashes.splice(i,1);continue}
+      const gr=ctx.createRadialGradient(f.x,f.y,0,f.x,f.y,f.r*3.2);
+      gr.addColorStop(0,'rgba(255,244,216,'+(f.life*0.5)+')');
+      gr.addColorStop(1,'rgba(255,244,216,0)');
+      ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(f.x,f.y,f.r*3.2,0,6.283); ctx.fill();
+    }
+
+    for(let i=particles.length-1;i>=0;i--){
+      const p=particles[i];
+      p.vx*=p.drag; p.vy=p.vy*p.drag+p.g;
+      p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life-=p.decay;
+      if(p.life<=0){particles.splice(i,1);continue}
+      if(p.star){
+        starShape(p.x,p.y,p.size*2,p.rot,p.color,Math.max(0,p.life));
+      } else {
+        ctx.globalAlpha=Math.max(0,p.life);
+        ctx.strokeStyle=p.color; ctx.fillStyle=p.color;
+        if(p.tail){
+          ctx.lineWidth=p.size*0.85; ctx.lineCap='round';
+          ctx.beginPath(); ctx.moveTo(p.x-p.vx*2.6,p.y-p.vy*2.6); ctx.lineTo(p.x,p.y); ctx.stroke();
+        } else {
+          ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,6.283); ctx.fill();
+        }
+      }
+      ctx.globalAlpha=1;
+    }
+    requestAnimationFrame(draw);
+  }
+
+  const CATS = [
+    {name:'大猫咪', pal:[28,95,68], lines:['喵～海豹生日快乐，本喵送上大蛋糕！','大猫咪祝你：吃喝不愁，天天开心 ✦','又大一岁，本喵继续罩着你～','喵呜，生日愿望通通实现！']},
+    {name:'白猫咪', pal:[330,80,78], lines:['喵～粉裙配生日帽，美美哒 ✨','白猫咪祝海豹被所有人偏爱～','生日歌哼起来，好运转过来～','戴着小帽子给你庆生啦喵～']},
+    {name:'大白猪', pal:[160,70,82], lines:['喵～肉垫盖章，生日愿望必成！','大白猪祝你：软乎乎快乐一整年','粉爪爪盖戳：海豹天天开心 ✦','抱抱+蛋糕已送达，生日快乐～']}
+  ];
+  const catEls = Array.from(document.querySelectorAll('.cat'));
+  const bubbleTimers = [null, null, null];
+  const catQueue = [];
+  let catPlaying = false, turnSeq = 0;
+
+  function ownerAlive(owner){
+    if(rockets.some(r=>r.owner===owner)) return true;
+    if(particles.some(p=>p.owner===owner)) return true;
+    if(wishesBox.querySelector('[data-owner="'+owner+'"]')) return true;
+    return false;
+  }
+  function waitOwnerGone(owner, cb){
+    (function check(){
+      if(!ownerAlive(owner)) cb();
+      else setTimeout(check, 100);
+    })();
+  }
+  function playOneCat(idx, owner){
+    const c = CATS[idx], el = catEls[idx], bubble = el.querySelector('.bubble');
+    el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop');
+    const line = c.lines[(Math.random()*c.lines.length)|0];
+    bubble.textContent = line;
+    bubble.classList.add('show');
+    clearTimeout(bubbleTimers[idx]);
+    bubbleTimers[idx] = setTimeout(()=>bubble.classList.remove('show'), 3000);
+    const r = el.getBoundingClientRect();
+    launch(r.left + r.width/2, H*0.46 - idx*16, c.pal, line, owner);
+  }
+  function runCatQueue(){
+    if(!catQueue.length){ catPlaying = false; return; }
+    catPlaying = true;
+    const idx = catQueue.shift();
+    const owner = 'cat-' + (++turnSeq);
+    playOneCat(idx, owner);
+    // wait until THIS cat's firework + wish fully vanish, then next
+    waitOwnerGone(owner, ()=> setTimeout(runCatQueue, 360));
+  }
+  function enqueueCats(list){
+    list.forEach(i=>catQueue.push(i));
+    if(!catPlaying) runCatQueue();
+  }
+  catEls.forEach((el, idx)=>{
+    el.addEventListener('click', ()=> enqueueCats([idx]));
+  });
+
+  /* open the card */
+  function openCard(){
+    if(opened) return;
+    opened = true;
+    getAC();
+    cover.classList.add('gone');
+    inside.classList.add('show');
+    setTimeout(()=>enqueueCats([0,1,2]), 560);
+  }
+  coverCard.addEventListener('click', openCard);
+  coverCard.addEventListener('keydown', e=>{if(e.key==='Enter'||e.key===' ')openCard()});
+
+  document.addEventListener('pointerdown', e=>{
+    if(!opened) return;
+    if(e.target.closest('button') || e.target.closest('.cat')) return;
+    launch(e.clientX, e.clientY);
+  });
+  burstBtn.addEventListener('click', ()=> enqueueCats([0,1,2]));
+  soundBtn.addEventListener('click', ()=>{
+    soundOn = !soundOn;
+    soundBtn.textContent = '音效 · ' + (soundOn?'开':'关');
+  });
+
+  resize();
+  draw();
+})();
+</script>
+</body>
+</html>
