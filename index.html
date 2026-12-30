@@ -53,15 +53,15 @@
   .cover-corner.tl{top:14px;left:14px}.cover-corner.tr{top:14px;right:14px;transform:scaleX(-1)}
   .cover-corner.bl{bottom:14px;left:14px;transform:scaleY(-1)}.cover-corner.br{bottom:14px;right:14px;transform:scale(-1)}
   .cover-badge{font-family:Georgia,serif;font-size:10px;letter-spacing:.24em;color:var(--gold);margin-bottom:10px}
-  .cover-art{width:min(74%,250px);aspect-ratio:1/1;border-radius:50%;overflow:hidden;
+  .cover-art-wrap{width:min(74%,250px);aspect-ratio:1/1;position:relative;flex:none}
+  .cover-art{width:100%;height:100%;border-radius:50%;overflow:hidden;
     border:2px solid rgba(233,194,124,.55);
-    box-shadow:0 0 32px rgba(233,194,124,.3),0 8px 24px rgba(0,0,0,.4);
-    position:relative}
+    box-shadow:0 0 32px rgba(233,194,124,.3),0 8px 24px rgba(0,0,0,.4)}
   .cover-art img{width:100%;height:100%;object-fit:cover;display:block}
   .cover-art::after{content:"";position:absolute;inset:0;border-radius:50%;
     box-shadow:inset 0 0 22px rgba(21,15,40,.55);pointer-events:none}
-  .seal-sticker{position:absolute;right:-14px;bottom:-12px;width:74px;height:74px;z-index:2;
-    filter:drop-shadow(0 4px 10px rgba(0,0,0,.45));animation:sealWiggle 3.6s ease-in-out infinite}
+  .seal-sticker{position:absolute;right:-16px;bottom:-8px;width:80px;height:80px;z-index:5;
+    filter:drop-shadow(0 4px 10px rgba(0,0,0,.55));animation:sealWiggle 3.6s ease-in-out infinite}
   @keyframes sealWiggle{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(5deg) translateY(-3px)}}
   .cover-title{font-family:var(--story-title);font-weight:400;font-size:clamp(34px,9.5vw,48px);
     letter-spacing:.08em;line-height:1.25;margin-top:14px;color:var(--cream);
@@ -87,11 +87,12 @@
     font-size:clamp(44px,12vw,64px);letter-spacing:.1em;line-height:1.2;margin-top:10px;
     color:var(--cream);text-shadow:0 0 18px rgba(233,194,124,.55),0 3px 0 rgba(139,107,177,.55),0 6px 20px rgba(0,0,0,.5)}
   .title .star{color:var(--gold);font-size:.58em;vertical-align:.22em;text-shadow:0 0 12px rgba(233,194,124,.8)}
-  .subtitle{margin-top:6px;font-family:var(--story-body);font-size:14px;letter-spacing:.12em;color:rgba(255,243,216,.78)}
+  .subtitle{margin-top:6px;font-family:var(--story-body);font-size:clamp(11px,3.2vw,14px);letter-spacing:.02em;color:rgba(255,243,216,.78);text-wrap:balance}
 
   #wishes{position:fixed;inset:0;z-index:8;pointer-events:none;overflow:hidden}
-  .wish{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;
-    font-family:var(--story-body);font-size:clamp(15px,4vw,19px);letter-spacing:.05em;
+  .wish{position:absolute;transform:translate(-50%,-50%);white-space:normal;text-align:center;
+    width:max-content;max-width:min(88vw,360px);line-height:1.4;
+    font-family:var(--story-body);font-size:clamp(14px,3.8vw,18px);letter-spacing:.04em;
     color:var(--cream);text-shadow:0 0 10px rgba(169,228,197,.9),0 0 24px rgba(169,138,214,.8),0 2px 6px rgba(0,0,0,.8);
     animation:wishFloat 3.4s ease-out forwards}
   @keyframes wishFloat{
@@ -100,7 +101,7 @@
     76%{opacity:1;transform:translate(-50%,-118%) scale(1)}
     100%{opacity:0;transform:translate(-50%,-155%) scale(.97)}}
 
-  .cats{position:fixed;left:0;right:0;bottom:104px;z-index:7;display:flex;justify-content:center;align-items:flex-end;gap:clamp(16px,5.5vw,38px);pointer-events:none}
+  .cats{position:relative;width:100%;display:flex;justify-content:center;align-items:flex-end;gap:clamp(12px,4.5vw,34px);pointer-events:none;margin-bottom:2px}
   .cat{position:relative;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;transition:transform .25s cubic-bezier(.22,1,.36,1)}
   .cat:nth-child(1){transform:translateY(6px) rotate(-3deg)}
   .cat:nth-child(2){transform:translateY(-6px)}
@@ -131,39 +132,55 @@
   .bubble{
     position:absolute;bottom:calc(100% + 16px);left:50%;transform:translateX(-50%) translateY(8px) scale(.9);
     background:linear-gradient(180deg,#fffaf0,#f5e6cc);color:#5b3a7a;
-    font-family:var(--story-body);font-size:14px;letter-spacing:.04em;white-space:nowrap;
-    padding:8px 14px;border-radius:14px;border:1px solid rgba(169,138,214,.5);
+    font-family:var(--story-body);font-size:13px;letter-spacing:.03em;white-space:normal;text-align:center;
+    width:max-content;max-width:min(58vw,220px);line-height:1.4;
+    padding:7px 12px;border-radius:14px;border:1px solid rgba(169,138,214,.5);
     box-shadow:0 6px 20px rgba(0,0,0,.45);
     opacity:0;pointer-events:none;transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1)}
   .bubble::after{content:"";position:absolute;left:50%;bottom:-7px;transform:translateX(-50%) rotate(45deg);
     width:12px;height:12px;background:#f5e6cc;border-radius:2px}
+  /* keep edge cats' bubbles inside the viewport */
+  .cat:nth-child(1) .bubble{left:0;transform:translateX(-6%) translateY(8px) scale(.9)}
+  .cat:nth-child(1) .bubble.show{transform:translateX(-6%) translateY(0) scale(1)}
+  .cat:nth-child(1) .bubble::after{left:22%}
+  .cat:nth-child(3) .bubble{left:auto;right:0;transform:translateX(6%) translateY(8px) scale(.9)}
+  .cat:nth-child(3) .bubble.show{transform:translateX(6%) translateY(0) scale(1)}
+  .cat:nth-child(3) .bubble::after{left:78%}
   .bubble.show{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}
 
-  .bottom{position:fixed;left:0;right:0;bottom:0;z-index:7;padding:0 18px calc(16px + env(safe-area-inset-bottom));
-    display:flex;flex-direction:column;align-items:center;gap:9px}
-  .signature{font-family:var(--story-body);font-size:13px;letter-spacing:.14em;color:rgba(255,243,216,.65)}
+  .bottom{position:fixed;left:0;right:0;bottom:0;z-index:7;
+    padding:0 12px calc(14px + env(safe-area-inset-bottom));
+    display:flex;flex-direction:column;align-items:center;gap:8px}
+  .signature{font-family:var(--story-body);font-size:12px;letter-spacing:.1em;color:rgba(255,243,216,.65);white-space:nowrap}
   .signature .st{color:var(--gold)}
-  .bar{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+  .bar{display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:wrap;max-width:100%}
   .btn{
-    font-family:var(--story-body);font-size:14px;letter-spacing:.08em;color:var(--cream);
+    font-family:var(--story-body);font-size:13px;letter-spacing:.06em;color:var(--cream);
     background:rgba(169,138,214,.16);border:1px solid rgba(233,194,124,.5);border-radius:999px;
-    padding:8px 17px;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,transform .15s,border-color .2s}
+    padding:7px 14px;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s,transform .15s,border-color .2s}
   .btn:hover{background:rgba(169,138,214,.3);border-color:var(--gold)}
   .btn:active{transform:scale(.95)}
   .btn.primary{background:linear-gradient(180deg,#9168c9,#6b46a3);border-color:rgba(233,194,124,.7);
     box-shadow:0 4px 16px rgba(139,107,177,.45)}
   .btn.primary:hover{background:linear-gradient(180deg,#a279da,#7a52b5)}
-  .counter{font-family:var(--story-body);font-size:12px;letter-spacing:.08em;color:rgba(255,243,216,.6)}
+  .counter{font-family:var(--story-body);font-size:11px;letter-spacing:.05em;color:rgba(255,243,216,.6);white-space:nowrap}
 
   @media (max-height:700px){
     .cover-card{padding:16px 16px 14px}
-    .cover-art{width:min(60%,190px)}
+    .cover-art-wrap{width:min(60%,190px)}
+    .seal-sticker{width:66px;height:66px;right:-12px;bottom:-6px}
     .cover-title{margin-top:8px}
     .cover-open{margin-top:12px}
     .hero{padding-top:16px}
-    .cats{bottom:94px}
-    .cat-ring{width:clamp(72px,19vw,94px);height:clamp(72px,19vw,94px)}
-    .hat{width:clamp(36px,10vw,48px);margin-bottom:-13px}
+    .bottom{gap:6px}
+    .cat-ring{width:clamp(70px,19vw,94px);height:clamp(70px,19vw,94px)}
+    .hat{width:clamp(34px,10vw,48px);margin-bottom:-13px}
+  }
+  @media (max-width:340px){
+    .cat-ring{width:76px;height:76px}
+    .hat{width:36px;margin-bottom:-12px}
+    .cats{gap:10px}
+    .signature{font-size:11px}
   }
 </style>
 </head>
@@ -184,8 +201,10 @@
     <svg class="cover-corner br" viewBox="0 0 24 24" data-page-node-id="9T4IkWB4mKykTihozOuSVW"><path d="M2 2h14M2 2v14" stroke="currentColor" stroke-width="2" fill="none" data-page-node-id="2wcQ1xLFTQsAQNx5C1H7I3"/><circle cx="19" cy="19" r="2" fill="currentColor" data-page-node-id="OS3TWz7uyb2haFNX7YD8l0"/></svg>
 
     <div class="cover-badge" data-page-node-id="HqVCz92ItAoNwVo6dkm3XJ">✦ &nbsp; HAPPY BIRTHDAY · FOR 海豹 &nbsp; ✦</div>
-    <div class="cover-art" data-page-node-id="ZpduCaf8Eafn7HyWSoTpD3">
+    <div class="cover-art-wrap" data-page-node-id="ZpduCaf8Eafn7HyWSoTpD3">
+    <div class="cover-art">
       <img src="assets/witch-art.jpg" alt="骑着扫帚的小女巫" data-page-node-id="qCmvjpKXEr1LB1EU3qnRx5" />
+    </div>
       <svg class="seal-sticker" viewBox="0 0 80 80" aria-label="戴生日帽的小海豹" data-page-node-id="F72hj0ZlX2iZRJTilP3g4B">
         <!-- party hat -->
         <path d="M40 4 L52 24 L28 24 Z" fill="#f3accb" data-page-node-id="uvkpwjFA9IbJzPGX5vpJAz"/>
@@ -246,6 +265,7 @@
     </g>
   </defs></svg>
 
+  <div class="bottom" data-page-node-id="SBAQu5uMUxzGAY66ouBQ4q">
   <div class="cats" id="cats" data-page-node-id="EX3CheimYPti7XTb53rOhc">
     <div class="cat cat-orange" data-cat="0" data-page-node-id="0U2SsBcJjc8OYT25o0xKWH">
       <div class="bubble" data-page-node-id="tgLMKURNqx3owSnacRElI8"></div>
@@ -267,7 +287,6 @@
     </div>
   </div>
 
-  <div class="bottom" data-page-node-id="SBAQu5uMUxzGAY66ouBQ4q">
     <div class="signature" data-page-node-id="RmGzJiBMHgaQthWY7sILZc"><span class="st" data-page-node-id="w9WUccqoRvm4Rrwgf0uRPB">✦</span> 致海豹 · 小熊和猫咪们 <span class="st" data-page-node-id="BDrVdTYeUuvVG3X9gjAntz">✦</span></div>
     <div class="bar" data-page-node-id="ZQIswgapCIhhn0WqvLUCD4">
       <button class="btn primary" id="burstBtn" data-page-node-id="J7xFfV4sLQ64Fm2XaIJAPk">施放一轮魔法 ✦</button>
@@ -338,11 +357,13 @@
     el.className = 'wish';
     el.textContent = text;
     if(owner) el.dataset.owner = owner;
-    const left = Math.max(105, Math.min(W-105, x));
     const top = Math.max(H*0.40, Math.min(horizon-165, y));
-    el.style.left = left + 'px';
     el.style.top = top + 'px';
     wishesBox.appendChild(el);
+    // clamp horizontally using actual rendered width so long lines never get clipped
+    const half = el.offsetWidth/2 + 16;
+    const left = Math.max(half, Math.min(W - half, x));
+    el.style.left = left + 'px';
     setTimeout(()=>el.remove(), 3500);
   }
 
